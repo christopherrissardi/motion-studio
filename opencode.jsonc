@@ -1,0 +1,60 @@
+{
+  // Motion Studio — configuração isolada de workspace para OpenCode.
+  // Sobrescreve instruções, agente padrão, skills e MCPs somente dentro deste estúdio,
+  // preservando qualquer harness global (ex.: core-ultra) intacto em ~/.config/opencode/.
+  "$schema": "https://opencode.ai/config.json",
+
+  "default_agent": "director",
+
+  "instructions": [
+    "./STUDIO_CORE.md",
+    "./AGENTS.md"
+  ],
+
+  "skills": {
+    "paths": ["./.agents/skills"]
+  },
+
+  "mcp": {
+    "servers": {
+      "ffmpeg-skill": {
+        "type": "local",
+        "command": [
+          "./.venv/Scripts/python.exe",
+          "./scripts/ffmpeg-mcp-launcher.py"
+        ],
+        "enabled": true
+      },
+      "effectcraft": {
+        "type": "local",
+        "command": [
+          "./tools/effectcraft/effectcraft-0.26.0-windows-x64-portable/effectcraft-cli.exe",
+          "mcp",
+          "--empty",
+          "--automation-read-root",
+          ".",
+          "--automation-write-root",
+          "./productions"
+        ],
+        "enabled": true
+      },
+      "blender": {
+        "type": "local",
+        "command": ["cmd", "/c", "uvx", "--python", "3.11", "blender-mcp"],
+        "environment": {
+          "BLENDER_HOST": "localhost",
+          "BLENDER_PORT": "9876",
+          "UV_PYTHON_PREFERENCE": "only-managed",
+          "DISABLE_TELEMETRY": "true"
+        },
+        "enabled": false
+      }
+    }
+  },
+
+  "permissions": {
+    "bash": "allow",
+    "edit": "allow",
+    "webfetch": "allow"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "ffmpeg-skill": {
+      "command": "./.venv/Scripts/python.exe",
+      "args": [
+        "./scripts/ffmpeg-mcp-launcher.py"
+      ]
+    },
+    "effectcraft": {
+      "command": "./tools/effectcraft/effectcraft-0.26.0-windows-x64-portable/effectcraft-cli.exe",
+      "args": [
+        "mcp",
+        "--empty",
+        "--automation-read-root",
+        ".",
+        "--automation-write-root",
+        "./productions"
+      ]
+    }
+  }
+}

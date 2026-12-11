@@ -1,0 +1,78 @@
+{
+  "production_slug": "enterprise-pilot",
+  "voice_engine": "kokoro-82m",
+  "license": "Apache-2.0",
+  "commercial_license_ok": true,
+  "voices": [
+    {
+      "id": "narrator_main",
+      "engine": "kokoro-82m",
+      "voice_name": "pf_dora",
+      "lang": "pt-br",
+      "speed": 1.0,
+      "file": "audio/voice.wav",
+      "duration_s": 11.819,
+      "sample_rate_hz": 24000,
+      "license": "Apache-2.0"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "cue_id": "sfx_01_sub_drop",
+      "scene_id": "S01_HOOK",
+      "time_s": 0.0,
+      "file": "audio/sfx/sub_drop.wav",
+      "gain": 0.42,
+      "license": "CC0-Procedural-Studio",
+      "purpose": "Sub-drop cinematográfico no frame 0 estabelecendo peso e atenção imediata"
+    },
+    {
+      "cue_id": "sfx_02_whoosh",
+      "scene_id": "S02_SHIFT",
+      "time_s": 3.5,
+      "file": "audio/sfx/whoosh.wav",
+      "gain": 0.36,
+      "license": "CC0-Procedural-Studio",
+      "purpose": "Transição whip-pan carregada entrando na malha de agentes autônomos"
+    },
+    {
+      "cue_id": "sfx_03_ui_pop",
+      "scene_id": "S03_SCALE",
+      "time_s": 6.0,
+      "file": "audio/sfx/ui_pop.wav",
+      "gain": 0.40,
+      "license": "CC0-Procedural-Studio",
+      "purpose": "Acoplamento tátil dos módulos operacionais paralelos"
+    },
+    {
+      "cue_id": "sfx_04_impact",
+      "scene_id": "S04_PAYOFF_LOOP",
+      "time_s": 8.5,
+      "file": "audio/sfx/impact.wav",
+      "gain": 0.38,
+      "license": "CC0-Procedural-Studio",
+      "purpose": "Entrada resolutiva da arquitetura unificada no ato final"
+    }
+  ],
+  "music_strategy": {
+    "bed_file": "audio/sfx/bed_12s.wav",
+    "beats_file": "audio/beats.json",
+    "preset": "shimmer_pad",
+    "freq_hz": 196,
+    "duration_s": 12.5,
+    "bed_gain": 0.16,
+    "fade_in_s": 0.35,
+    "fade_out_s": 0.6,
+    "license": "CC0-Procedural-Studio",
+    "ducking_strategy": "Base harmônica em -16dB relativos sob a voz principal centralizada para máxima inteligibilidade em mobile e desktop."
+  },
+  "target_lufs": -14.0,
+  "true_peak_dbtp": -1.0,
+  "lra_target": 11.0,
+  "output_audio_spec": {
+    "codec": "aac",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "bitrate": "192k"
+  }
+}

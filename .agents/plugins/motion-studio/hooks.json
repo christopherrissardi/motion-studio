@@ -1,0 +1,17 @@
+{
+  "motion-studio-compliance-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../../../scripts/antigravity-compliance-hook.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "production_slug": "enterprise-pilot",
+  "primary_platform": "YouTube Shorts",
+  "secondary_platforms": [
+    "Instagram Reels",
+    "TikTok",
+    "YouTube 16:9"
+  ],
+  "language": "pt-BR",
+  "titles_ab": [
+    "Telas Passivas Morreram: A Arquitetura dos Agentes de IA em 2026",
+    "2026 Não É Sobre Prompts: Agentes Autônomos em Escala Real",
+    "Arquitetura Vence Ruído: Como Fluxos Agênticos Executam Projetos Sozinhos"
+  ],
+  "description": "Telas passivas de comando ficaram no passado. Em 2026, mentes autônomas planejam fluxos, acionam sistemas reais e entregam projetos em escala — e quem domina essa arquitetura lidera. Salve para revisar sua stack de automação agêntica em 2026.\n\nDivulgação AIGC: peça produzida com narração sintética comercial Kokoro-82M (Apache 2.0), sonoplastia procedural CC0 e animação programática em Remotion 4.",
+  "hashtags": [
+    "#AgentesDeIA",
+    "#AutomacaoAgentica",
+    "#IA2026",
+    "#ArquiteturaDeSoftware",
+    "#MotionDesign",
+    "#ProdutividadeTech"
+  ],
+  "alt_hooks": [
+    "Telas passivas de comando ficaram no passado.",
+    "Se você ainda depende de prompts manuais em 2026, sua operação já ficou para trás.",
+    "Em 2026, vantagem competitiva não é conversar com IA — é arquitetar fluxos autônomos."
+  ],
+  "deliverables": [
+    {
+      "id": "master-16x9",
+      "path": "out/final.mp4",
+      "format": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "duration_s": 12.0,
+      "loudness_lufs": -14.23,
+      "true_peak_dbtp": -0.59,
+      "platform_target": "YouTube 16:9 Master"
+    },
+    {
+      "id": "social-9x16",
+      "path": "out/social/vertical-9x16.mp4",
+      "format": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "duration_s": 12.0,
+      "loudness_lufs": -14.23,
+      "true_peak_dbtp": -0.59,
+      "platform_target": "YouTube Shorts / Instagram Reels / TikTok"
+    },
+    {
+      "id": "thumbnail-16x9",
+      "path": "out/social/thumbnail.png",
+      "format": "16:9",
+      "resolution": "1920x1080",
+      "platform_target": "YouTube / Cross-Platform Cover"
+    }
+  ],
+  "monetization_checklist": {
+    "commercial_mode": true,
+    "originality_audit_pass": true,
+    "max_source_overlap": 0,
+    "max_internal_overlap": 0,
+    "commercial_safe_voice": "Kokoro-82M (Apache 2.0)",
+    "commercial_safe_audio_sfx": "Procedural CC0 (scripts/sfx-synth.py) + credits.md auditado",
+    "aigc_disclosure": true,
+    "broadcast_loudness_compliant": true,
+    "safe_margins_verified": true,
+    "ready_for_release": true
+  }
+}

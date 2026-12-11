@@ -1,0 +1,81 @@
+{
+  "production_slug": "enterprise-pilot",
+  "aesthetic_direction": "Editorial Cinema Grafite-Âmbar-Ciano",
+  "anti_slop_signature": "Superfície grafite profunda (#0E1116) com grade arquitetônica finíssima (4% opacidade), grão de filme 35mm analógico (6%), iluminação direcional quente-fria (âmbar editorial + ciano técnico) e tipografia display suíça de alto impacto — zero fundo preto chapado, zero gradiente roxo/azul neon genérico e zero bullet lists.",
+  "palette": {
+    "background": "#0E1116",
+    "surface": "#161B22",
+    "surface_elevated": "#1F2631",
+    "border_subtle": "#2A3342",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "accent_primary": "#F59E0B",
+    "accent_secondary": "#22D3EE",
+    "highlight": "#FDE68A",
+    "wcag_contrast_audit": {
+      "text_primary_on_background": "18.1:1 (AAA)",
+      "accent_primary_on_background": "9.2:1 (AAA)",
+      "accent_secondary_on_background": "10.9:1 (AAA)",
+      "text_secondary_on_background": "6.9:1 (AA+)"
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Syne",
+      "source": "@remotion/google-fonts/Syne",
+      "weights": [700, 800],
+      "tracking": "-0.03em",
+      "line_height": 1.02,
+      "role": "Títulos heroicos cinéticos (<= 6 palavras, caixa alta seletiva)"
+    },
+    "body_ui": {
+      "family": "Plus Jakarta Sans",
+      "source": "@remotion/google-fonts/PlusJakartaSans",
+      "weights": [500, 600, 700],
+      "tracking": "-0.01em",
+      "line_height": 1.25,
+      "role": "Legendas sincronizadas palavra-a-palavra e rótulos editoriais"
+    },
+    "mono_telemetry": {
+      "family": "JetBrains Mono",
+      "source": "@remotion/google-fonts/JetBrainsMono",
+      "weights": [500, 700],
+      "tracking": "0.06em",
+      "line_height": 1.15,
+      "role": "Métricas, timestamps, códigos de nó e selos de arquitetura"
+    }
+  },
+  "safe_margins": {
+    "16_9": {
+      "width_px": 1920,
+      "height_px": 1080,
+      "top_px": 65,
+      "bottom_px": 65,
+      "left_px": 115,
+      "right_px": 115,
+      "min_margin_pct": 6
+    },
+    "9_16": {
+      "width_px": 1080,
+      "height_px": 1920,
+      "top_px": 230,
+      "bottom_px": 384,
+      "left_px": 65,
+      "right_px": 130,
+      "notes": "Topo >= 12%, Base >= 20%, Direita >= 12%, Esquerda >= 6% livres para não colidir com HUD do Shorts, Reels e TikTok."
+    }
+  },
+  "motion_tokens": {
+    "spring_hero": { "damping": 16, "stiffness": 180, "mass": 0.9 },
+    "spring_snappy": { "damping": 20, "stiffness": 260, "mass": 0.7 },
+    "ease_editorial": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "film_grain_opacity": 0.06,
+    "grid_line_opacity": 0.045
+  },
+  "thumbnail_concept": {
+    "headline_text": "2026: AUTONOMIA",
+    "word_count": 2,
+    "composition": "Regra dos terços sobre fundo grafite texturizado (#0E1116); prisma nodal luminoso em âmbar (#F59E0B) e ciano (#22D3EE) ocupando o terço direito com profundidade radial, enquanto o título '2026: AUTONOMIA' em Syne ExtraBold (#F8FAFC) domina os dois terços esquerdos com contraste 18.1:1.",
+    "legibility_test_160px": "Silhueta geométrica de alto contraste e 2 palavras gigantes legíveis instantaneamente em miniatura mobile de 160px."
+  }
+}

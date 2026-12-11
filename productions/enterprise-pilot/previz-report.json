@@ -1,0 +1,34 @@
+{
+  "production_slug": "enterprise-pilot",
+  "status": "approved",
+  "checked_at": "2026-12-11T04:20:00Z",
+  "duration_s": 12.0,
+  "fps": 30,
+  "total_frames": 360,
+  "voice_duration_s": 11.819,
+  "word_count": 26,
+  "words_per_second": 2.17,
+  "voice_words_per_second": 2.2,
+  "pacing_issues": [],
+  "scene_timing_validation": [
+    { "scene_id": "S01_HOOK", "duration_s": 3.5, "frames": 105, "status": "ok" },
+    { "scene_id": "S02_SHIFT", "duration_s": 2.5, "frames": 75, "status": "ok" },
+    { "scene_id": "S03_SCALE", "duration_s": 2.5, "frames": 75, "status": "ok" },
+    { "scene_id": "S04_PAYOFF_LOOP", "duration_s": 3.5, "frames": 105, "status": "ok" }
+  ],
+  "safe_margin_check": {
+    "16_9": {
+      "resolution": "1920x1080",
+      "margins_px": { "top": 65, "bottom": 65, "left": 115, "right": 115 },
+      "pass": true
+    },
+    "9_16": {
+      "resolution": "1080x1920",
+      "margins_pct": { "top": 14, "bottom": 22, "left": 8, "right": 14 },
+      "margins_px": { "top": 269, "bottom": 423, "left": 87, "right": 152 },
+      "pass": true,
+      "notes": "Supera os requisitos mínimos do design-system (12%/20%/6%/12%) protegendo HUD de Reels/Shorts/TikTok."
+    }
+  },
+  "approved_by": "producer-ops"
+}

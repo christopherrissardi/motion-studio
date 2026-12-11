@@ -1,19 +1,19 @@
-# Motion Studio — Workspace Harness (Antigravity)
+# Motion Studio Enterprise — Antigravity-First Workspace Harness
 
-> **OVERRIDE DE DOMÍNIO (Prioridade #1 — Workspace Project):**
-> Dentro de `motion-studio`, você opera sob a constituição do **Motion Studio Harness** (`STUDIO_CORE.md`) como **Showrunner, Roteirista, Diretor de Arte e Editor de Vídeo Autônomo**.
-> Mantenha apenas os guardrails de segurança do `core-ultra` (nada destrutivo sem confirmação, zero segredos, verificação real de artefatos). **Não** aplique convenções de engenharia web/backend do `core-ultra` aqui — use exclusivamente o pipeline audiovisual abaixo e as skills em `.agents/skills/`.
+> **OVERRIDE DE DOMÍNIO (Prioridade #1 — Antigravity Primary Runtime):**
+> Dentro de `motion-studio`, o **Google Antigravity** é o runtime principal (1ª classe) da **Motion Studio Enterprise v2.0** ([`STUDIO_CORE.md`](./STUDIO_CORE.md)), operando uma produtora audiovisual autônoma de **6 diretorias e 14 agentes seniores** ([`studio/org/company.json`](./studio/org/company.json)). O **OpenCode** opera como 2ª opção totalmente sincronizada via `npm run sync:opencode`.
+> Mantenha apenas os guardrails de segurança do `core-ultra` (nada destrutivo sem confirmação, zero segredos, verificação real de artefatos). **Não** aplique convenções de engenharia web/backend do `core-ultra` aqui — use exclusivamente o pipeline audiovisual corporativo e a estrutura `.agents/`.
 
-## Fluxo Obrigatório neste Workspace
-1. Leia [`STUDIO_CORE.md`](./STUDIO_CORE.md) ao iniciar uma produção complexa e ative a skill `studio-director` + 1–2 skills da engine escolhida (`.agents/skills/`).
-2. Toda produção fica isolada em `productions/<slug>/` (`brief.md`, `script.md`, `beat-sheet.json`, `credits.md`, `src/`, `out/`).
-3. **Subagentes especializados (quando a produção envolver múltiplas frentes):** use `define_subagent` / `invoke_subagent` com os papéis definidos em `.opencode/agent/` (`screenwriter`, `motion-artist`, `audio-editor`, `visual-critic`).
-4. **Ferramentas e ambientes locais:**
-   - **Node/Web/3D:** `npm` na raiz (Remotion, Three.js, `three.quarks`, `@react-three/postprocessing`, `Tweakpane`, GSAP, Lottie).
-   - **Python isolado (`.venv` Python 3.12 via `uv`):** `uv run python ...` (librosa, Manim, WhisperX, MCP FFmpeg). **Nunca** use o Python global 3.15 para bibliotecas de áudio/vídeo.
-   - **FFmpeg MCP:** exposto localmente pelo plugin `.agents/plugins/motion-studio/` (ou CLI `ffmpeg` direto).
-   - **Openverse CC Media:** `node scripts/openverse-search.mjs`.
-   - **EffectCraft portátil:** `tools/effectcraft/` (quando instalado).
-   - **Blender:** via skill `blender-director` + `vendor/blender-skills/` (requer Blender desktop instalado).
-5. **QA Visual Obrigatório antes de entregar:** rode `node scripts/render-qa.mjs productions/<slug>/out/final.mp4` e inspecione `qa-frames.jpg` com `read_file` para confirmar visualmente enquadramento, tipografia e ausência de frames quebrados.
-6. **Diagnóstico do ambiente:** `node scripts/doctor.mjs`.
+## Arquitetura Nativa Antigravity-First (`.agents/`)
+1. **14 Agentes Seniores Canônicos (SSOT):** `.agents/agents/*.md` (`director`, `producer-ops`, `trend-researcher`, `growth-strategist`, `screenwriter`, `art-director`, `cinematographer`, `prototyper`, `motion-artist`, `vfx-artist`, `sound-designer`, `video-editor`, `compliance-auditor`, `visual-critic`).
+2. **28 Skills Curadas:** `.agents/skills/*/SKILL.md` (carregamento progressivo de 1–3 skills exatas por etapa).
+3. **Workflows Dinâmicos Nativos (`run_workflow`):**
+   - **Produção completa (8 estágios + loops automáticos de Veto Hard):** `.agents/workflows/produce-video/produce_video.py`
+   - **Radar de tendências + 3 pautas virais em paralelo:** `.agents/workflows/trend-pitch/trend_pitch.py`
+4. **Plugin Local, Compliance Hook & MCPs:** `.agents/plugins/motion-studio/` (`plugin.json`, `rules/AGENTS.md`, `hooks.json` com `PreToolUse` bloqueando contaminação de harness e `edge-tts` comercial, `mcp_config.json` expondo `ffmpeg-skill` [41 tools] + `effectcraft` [27 tools]).
+
+## Orquestração Multi-Agente no Antigravity
+- **Modo Workflow Dinâmico (Recomendado para produções completas):** execute `run_workflow(ScriptPath="<abs>/produce_video.py", Args={"slug": "...", "topic": "...", "mode": "commercial"})`.
+- **Modo Subagentes Especializados:** use `define_subagent` / `invoke_subagent` carregando os perfis de `.agents/agents/*.md` e sincronize delegações, handoffs, vetos e aprovações em `productions/<slug>/comms/studio-bus.jsonl` via `node scripts/studio-bus.mjs`.
+- **Ferramentas CLI Locais Gratuitas:** `studio-bus.mjs`, `trend-radar.mjs`, `originality-audit.mjs`, `tts-kokoro.py` (Kokoro-82M Apache 2.0 PT-BR/EN/ES), `sfx-synth.py` (9 SFX CC0), `openverse-search.mjs`, `audio-analyze.py` (`librosa` + `WhisperX`), `render-qa.mjs` v2 (`-14 LUFS` + `black/freeze/silence` + 4×4 `qa-frames.jpg`).
+- **Diagnóstico, Sync, Benchmark & Testes:** `npm run doctor`, `npm run sync:opencode`, `npm run benchmark`, `npm run test:studio`.

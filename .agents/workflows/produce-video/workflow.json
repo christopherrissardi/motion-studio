@@ -1,0 +1,45 @@
+{
+  "name": "produce-video",
+  "version": "2.0.0",
+  "description": "Orquestra o pipeline completo de 8 estágios da Motion Studio Enterprise no Antigravity (pesquisa de tendências, retenção, roteiro zero-plágio, direção de arte/câmera, voz Kokoro Apache 2.0, SFX CC0, animação Remotion/VFX, master -14 LUFS, QA visual v2 com loop automático de revisão de vetos e pacote de distribuição).",
+  "entry": "produce_video.py",
+  "args": {
+    "type": "object",
+    "required": ["slug", "topic"],
+    "properties": {
+      "slug": {
+        "type": "string",
+        "description": "Slug kebab-case da produção em productions/<slug>/"
+      },
+      "topic": {
+        "type": "string",
+        "description": "Tema, ideia ou briefing principal do vídeo"
+      },
+      "title": {
+        "type": "string",
+        "description": "Título provisório da produção"
+      },
+      "lang": {
+        "type": "string",
+        "default": "pt-BR",
+        "description": "Idioma da pesquisa e narração (pt-BR, en-US, es)"
+      },
+      "duration_s": {
+        "type": "number",
+        "default": 30,
+        "description": "Duração alvo em segundos"
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["commercial", "experimental"],
+        "default": "commercial",
+        "description": "Modo de compliance e licenciamento"
+      },
+      "max_veto_rounds": {
+        "type": "integer",
+        "default": 2,
+        "description": "Máximo de rodadas automáticas de revisão após Veto Hard"
+      }
+    }
+  }
+}

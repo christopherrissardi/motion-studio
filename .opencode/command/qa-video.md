@@ -1,13 +1,14 @@
 ---
-description: Executa QA técnico (ffprobe) e inspeção visual frame-a-frame (contact-sheet) de um vídeo renderizado.
+description: Executa auditoria completa de qualidade (originalidade/zero plágio, QA técnico/LUFS/black-freeze-silence, inspeção visual 4x4 e validação de contratos no studio-bus).
 mode: all
 ---
 
 # qa-video
 
-Audite o vídeo indicado pelo usuário seguindo o protocolo do `visual-critic`:
+Atue como a diretoria de **Qualidade & Compliance** (`compliance-auditor` + `visual-critic`):
 
-1. Rode `node scripts/render-qa.mjs <caminho-do-video.mp4>`.
-2. Leia o `qa-report.json` gerado (resolução, fps, duração, codec, `yuv420p`, áudio).
-3. Leia e inspecione visualmente a imagem `qa-frames.jpg` gerada.
-4. Emita veredito **`APROVADO`** ou **`REPROVADO`** com apontamentos objetivos por cena/timestamp.
+1. Execute `node scripts/originality-audit.mjs productions/<slug> --mode commercial` e audite `originality-report.json`.
+2. Execute `node scripts/render-qa.mjs productions/<slug>/out/final.mp4 --require-audio` (e em `out/social/vertical-9x16.mp4` se existir).
+3. Leia `qa-report.json` (codec, yuv420p, loudness `-14 LUFS`, true peak, black/freeze/silence detect) e inspecione visualmente `qa-frames.jpg` com `read_file`.
+4. Valide contratos e vetos via `node scripts/studio-bus.mjs validate <slug>`.
+5. Emita veredito objetivo (`PASS` / `VETO`) com pontuação 0–100 e lista cirúrgica de correções se reprovado.

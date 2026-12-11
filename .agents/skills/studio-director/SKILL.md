@@ -1,44 +1,37 @@
 ---
 name: studio-director
-description: Master autonomous showrunner and video production director for motion-studio. Use at the start of any request to create an animated video, story, promo, explainer, reel, short film, or motion graphics piece from an idea, context, or script.
+description: Master autonomous showrunner and executive video production director for Motion Studio Enterprise (2.0). Orchestrates 14 senior specialist agents across 6 departments from autonomous trend discovery to zero-plagiarism audit, VFX, commercial-safe Kokoro voiceover, -14 LUFS mastering and multi-platform release.
 ---
 
-# Studio Director — Pipeline Autônomo de Criação Audiovisual
+# Studio Director — Direção Executiva do Motion Studio Enterprise (v2.0)
 
-Orquestre toda produção de vídeo de forma estruturada, narrativa e verificável dentro de `productions/<slug>/`.
+Orquestre cada produção como uma **produtora audiovisual profissional de 14 agentes seniores** (`studio/org/company.json`), isolada em `productions/<slug>/` e rastreada pelo barramento `scripts/studio-bus.mjs`.
 
-## 1. Estrutura Obrigatória de Cada Produção
-Crie `productions/<slug>/` com:
-- `brief.md` — objetivo, público, formato (`16:9` 1920x1080, `9:16` 1080x1920 ou `1:1` 1080x1080), fps (`30`/`60`), duração alvo, tom emocional, paleta e tipografia.
-- `script.md` — enredo completo, falas/narração, textos em tela, direção visual, movimentos de câmera e deixas sonoras.
-- `beat-sheet.json` — lista estruturada de cenas (`id`, `start_s`, `end_s`, `narration`, `on_screen_text`, `visual_action`, `camera`, `audio_cue`, `transition`).
-- `credits.md` — atribuições de licença CC de qualquer asset obtido via Openverse (quando aplicável).
-- `src/` — código-fonte das cenas (Remotion, GSAP, Three.js, Manim, EffectCraft ou Blender).
-- `audio/` — trilhas, narrações, `.srt` (WhisperX) e `beats.json` (librosa).
-- `out/` — `draft.mp4`, `final.mp4`, `qa-frames.jpg` e `qa-report.json`.
+## 1. Estrutura Obrigatória de Cada Produção (`productions/<slug>/`)
+- `comms/studio-bus.jsonl` + `comms/state.json` — trilha completa de delegações, handoffs, críticas, vetos e aprovações.
+- `brief.md` — tese criativa, público, formatos (`16:9` + `9:16` + `1:1`), FPS, duração alvo e direção geral.
+- `research-dossier.json` — tendências reais datadas, fatos verificados, *angle gaps* e fontes (`trend-researcher` via `scripts/trend-radar.mjs`).
+- `retention-plan.json` — Hook 0–3s, Open Loops, ritmo visual ≤ 2.5s, Payoff e Seamless Loop (`growth-strategist`).
+- `script.md` + `beat-sheet.json` — enredo autoral zero-plágio e cronograma cena-a-cena (`screenwriter`).
+- `design-system.json` — identidade visual única anti-slop, paleta WCAG, tipografia Google Fonts, safe margins e thumbnail concept (`art-director`).
+- `camera-plan.json` — lentes virtuais, profundidade em 3 camadas, luz e movimentos de câmera (`cinematographer`).
+- `originality-report.json` — auditoria automatizada de zero plágio, anti-repetição e licenças comerciais (`compliance-auditor` via `scripts/originality-audit.mjs` — **Veto Hard**).
+- `previz-report.json` — validação precoce de timing, densidade de texto e safe zones (`prototyper`).
+- `audio-plan.json` + `audio/` + `credits.md` — voz comercial Kokoro-82M Apache 2.0 (`scripts/tts-kokoro.py`), SFX procedurais CC0 (`scripts/sfx-synth.py`), trilha CC0/CC-BY (`openverse-search.mjs`), `beats.json` (`librosa`) e `.transcript.json`/`.srt` (`WhisperX`) (`sound-designer`).
+- `vfx-spec.json` + `src/` — código determinístico de animação + VFX (`motion-artist` + `vfx-artist`).
+- `out/` — `draft.mp4`, `final.mp4`, `social/vertical-9x16.mp4`, `social/thumbnail.png`, `qa-frames.jpg` (4×4) e `qa-report.json` (`video-editor` + `visual-critic`).
+- `distribution-pack.json` — títulos A/B, descrição SEO, hashtags, hooks alternativos e checklist de monetização/AIGC (`growth-strategist`).
 
-## 2. Roteamento de Engine (Escolha 1–2 Skills)
-- **Storytelling moderno / launch film / UI / explainer:** `remotion-best-practices` + `cinetic` + `motion-design`.
-- **Promo rápido de alto impacto em GSAP/HTML:** `motionmaxxing` + `motion-design`.
-- **Animação artística / ilustrada / poética / fabular:** `huashu-art-motion`, `anidoodle` ou `mg-styles-15`.
+## 2. Roteamento de Engine Visual (1–3 Skills)
+- **Launch film / storytelling editorial / SaaS / motion moderno:** `remotion-best-practices` + `cinetic` + `motion-design` (com `@remotion/transitions`, `motion-blur`, `noise`, `shapes`, `paths`, `google-fonts`, `lottie`, `captions`).
+- **Efeitos visuais, partículas 3D GPU e shaders:** `vfx-shader-craft` + `threejs-vfx-studio` (`three.quarks`, `@react-three/postprocessing`) ou `effectcraft` (MCP Rust 27 tools).
+- **Promo rápido em GSAP/HTML:** `motionmaxxing` + `motion-design`.
+- **Arte ilustrada / fábulas / estilos autorais:** `huashu-art-motion`, `anidoodle` ou `mg-styles-15`.
 - **Educativo / ciência / matemática / algoritmos:** `manim-skill`.
-- **Motion graphics compositing estilo After Effects (MP4/Lottie):** `effectcraft`.
-- **Clonar / estudar referência frame a frame:** `reanimate`.
-- **3D WebGL / partículas / shaders / efeitos visuais:** `threejs-vfx-studio`.
-- **3D cinematográfico completo:** `blender-director` (usa `vendor/blender-skills/.claude/skills/`).
+- **3D cinematográfico completo:** `blender-director`.
+- **Engenharia reversa frame-a-frame:** `reanimate`.
 
-## 3. Regras de Direção Narrativa
-1. **Gancho em 0–3s:** abra com movimento visual imediato e pergunta/tensão clara — nunca com tela vazia ou fade lento de logo.
-2. **Zero slideshow:** toda cena precisa ter movimento contínuo de câmera ou elementos, profundidade (foreground/midground/background) e contraste de ritmo.
-3. **Sincronização com áudio:** quando houver trilha ou narração, rode `audio-sync-pipeline` (`uv run python scripts/audio-analyze.py`) antes de animar para cravar cortes nos tempos de batida e legendas por palavra.
-4. **Masterização com FFmpeg:** use `ffmpeg-skill` para mixar áudio, normalizar loudness (`-14 LUFS`), aplicar legendas e exportar versões derivadas (`16:9` / `9:16`).
-
-## 4. Gate Final de QA Visual (Obrigatório)
-Antes de apresentar o vídeo ao usuário:
-```bash
-node scripts/render-qa.mjs productions/<slug>/out/final.mp4
-```
-Inspecione visualmente `productions/<slug>/out/qa-frames.jpg` (leia a imagem) e confirme:
-- Duração, resolução, FPS e áudio válidos no `qa-report.json`.
-- Nenhum texto cortado, ilegível ou invadindo *safe margins*.
-- Nenhum frame preto, congelado ou artefato de renderização.
+## 3. Gates Obrigatórios (Veto Hard — Zero Alucinação)
+1. **Pré-Produção:** `node scripts/originality-audit.mjs productions/<slug> --mode commercial` → deve retornar `verdict: "PASS"`.
+2. **Pós-Render:** `node scripts/render-qa.mjs productions/<slug>/out/final.mp4 --require-audio` → inspecione `qa-frames.jpg` (4×4) com `read_file` e confirme score ≥ 80/100 + loudness `-14 LUFS`.
+3. **Release:** `node scripts/studio-bus.mjs validate <slug>` → 0 erros e 0 vetos em aberto.

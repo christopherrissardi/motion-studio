@@ -10,7 +10,17 @@ build/
 *.log
 productions/*/out/*.tmp.*
 productions/*/cache/
+productions/_test-*/
+productions/**/*.mp4
+productions/**/*.mov
+productions/**/*.webm
+productions/**/*.wav
+productions/**/*.mp3
+productions/**/*.oga
+productions/colombo-parana/
+productions/fernandopolis-sp/
 tools/effectcraft/
+tools/kokoro/
 vendor/
 .DS_Store
 Thumbs.db

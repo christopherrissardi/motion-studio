@@ -1,0 +1,74 @@
+{
+  "production_slug": "enterprise-pilot",
+  "visual_language": "Cinematografia editorial de precisão arquitetônica em 2.5D/3D: contraste entre lentidão intencional de dolly-in e cortes carregados de energia (whip-pan e zoom-through), mantendo câmera viva em 100% dos 360 frames sem tela estática.",
+  "depth_layers": {
+    "background": {
+      "parallax_multiplier": 0.3,
+      "elements": "Atmosfera grafite (#0E1116), grade arquitetônica sutil em perspectiva, feixe volumétrico difuso âmbar/ciano e horizonte de telemetria fora de foco."
+    },
+    "midground": {
+      "parallax_multiplier": 1.0,
+      "elements": "Camada heroica: tipografia cinética Syne, grafos autônomos conectados, módulos operacionais e anel central de arquitetura."
+    },
+    "foreground": {
+      "parallax_multiplier": 1.4,
+      "elements": "Partículas determinísticas em bokeh suave, rim flares sutis nas bordas, vinheta cinematográfica anamórfica e grão 35mm (6%)."
+    }
+  },
+  "lighting_mood": {
+    "key_light": "Luz editorial âmbar quente (#F59E0B) vinda a 35 graus superior esquerdo, esculpindo relevo nas superfícies grafite (#161B22).",
+    "rim_light": "Recorte frio em ciano técnico (#22D3EE) delineando bordas de cartões, nós ativos e geometria em movimento.",
+    "fill_ambient": "Penumbra grafite azulada de baixo contraste preservando profundidade sem esmagar negros.",
+    "contrast_ratio": "High-key editorial dark (8:1 entre sujeito heroico e fundo)."
+  },
+  "shots": [
+    {
+      "scene_id": "S01_HOOK",
+      "start_s": 0.0,
+      "end_s": 3.5,
+      "shot_type": "Medium Tight Establishing",
+      "lens_mm": 50,
+      "camera_move": "Slow dolly-in acelerado (scale 1.00 -> 1.08) com beat punch (1.035x spring) no impacto de fratura aos 0.4s e whip-pan carregado para a direita nos frames 99-105.",
+      "focal_point": "Centro-esquerdo sobre o título 'TELAS PASSIVAS MORRERAM' e o anel de ruptura âmbar.",
+      "motion_blur_intensity": 0.65,
+      "organic_drift": "noise2D('cam_s01', frame / 90, 0) * 5px em X/Y",
+      "cut_motivation": "A energia horizontal da fragmentação da janela passiva empurra a câmera diretamente para o plano da rede autônoma na Cena 2."
+    },
+    {
+      "scene_id": "S02_SHIFT",
+      "start_s": 3.5,
+      "end_s": 6.0,
+      "shot_type": "Overhead / Isometric 2.5D",
+      "lens_mm": 35,
+      "camera_move": "Desaceleração do whip-pan (f105-f111) entrando em dolly-in orbital suave (scale 1.02 -> 1.09, tilt 4deg -> 0deg) acompanhando o fluxo ciano entre nós.",
+      "focal_point": "Nó orquestrador central e título '2026: FLUXOS AUTÔNOMOS' alinhados no eixo superior-central seguro.",
+      "motion_blur_intensity": 0.55,
+      "organic_drift": "noise2D('cam_s02', frame / 85, 1) * 4px em X/Y",
+      "cut_motivation": "Zoom-through óptico no nó central ativo (f174-f180) mergulha dentro da execução prática dos módulos na Cena 3."
+    },
+    {
+      "scene_id": "S03_SCALE",
+      "start_s": 6.0,
+      "end_s": 8.5,
+      "shot_type": "Macro Close-Up",
+      "lens_mm": 85,
+      "camera_move": "Tracking lateral controlado (-28px -> +24px) destacando paralaxe de 3 camadas entre os módulos operacionais + beat punch no fechamento em cascata aos 7.2s.",
+      "focal_point": "Cartão operacional central com selo âmbar 100% e headline 'EXECUÇÃO EM ESCALA REAL'.",
+      "motion_blur_intensity": 0.45,
+      "organic_drift": "noise2D('cam_s03', frame / 80, 2) * 3.5px em X/Y",
+      "cut_motivation": "Pull-back veloz nos últimos 6 frames (f249-f255) abre o campo para revelar como os módulos formam uma arquitetura coesa."
+    },
+    {
+      "scene_id": "S04_PAYOFF_LOOP",
+      "start_s": 8.5,
+      "end_s": 12.0,
+      "shot_type": "Extreme Wide Architectural",
+      "lens_mm": 24,
+      "camera_move": "Pull-back solene estabilizando (scale 1.10 -> 1.00) até 10.2s, seguido de leve push-in centrípeto com rotação de 6 graus (f350-f360) casando geometricamente com o frame 0.",
+      "focal_point": "Anel arquitetônico central e assinatura editorial 'ARQUITETURA VENCE RUÍDO' perfeitamente centrados nas safe zones 16:9 e 9:16.",
+      "motion_blur_intensity": 0.35,
+      "organic_drift": "noise2D('cam_s04', frame / 95, 3) * 3px convergindo para 0 nos frames 354-360 para loop exato",
+      "cut_motivation": "Match-cut circular perfeito devolve o olhar ao frame 0 em continuidade física e verbal sem costura."
+    }
+  ]
+}

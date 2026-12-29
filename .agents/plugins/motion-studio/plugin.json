@@ -1,11 +1,5 @@
 {
   "name": "motion-studio",
-  "author": {
-    "name": "Motion Studio Enterprise"
-  },
-  "description": "Motion Studio Enterprise v2.0 — Antigravity-first autonomous multi-agent video production company (14 senior agents, 28 skills, native workflows, compliance hooks, FFmpeg & EffectCraft MCPs).",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/christopherrissardi/motion-studio.git"
-  }
+  "author": "Motion Studio Workspace",
+  "description": "Autonomous AI animated video creation studio (FFmpeg MCP + local director rules), scoped exclusively to the motion-studio workspace."
 }
